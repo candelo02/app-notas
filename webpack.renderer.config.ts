@@ -1,0 +1,29 @@
+import type { Configuration } from 'webpack';
+
+import path from 'path';
+import { plugins } from './webpack.plugins';
+import { rules } from './webpack.rules';
+
+rules.push({
+  test: /\.css$/,
+  use: [{ loader: 'style-loader' }, { loader: 'css-loader' }, {loader: 'postcss-loader'}],
+});
+
+export const rendererConfig: Configuration = {
+  module: {
+    rules,
+  },
+  plugins,
+  resolve: {
+    extensions: ['.js', '.ts', '.jsx', '.tsx', '.css'],
+    alias: {
+      "@": path.resolve(__dirname, 'src')
+    }
+  },
+  ignoreWarnings: [
+    {
+      module: /node_modules\/@editorjs\/checklist/,
+    },
+    /multiple modules with names that only differ in casing/,
+  ],
+};

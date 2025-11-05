@@ -40,7 +40,7 @@ const createWindow = (): void => {
   process.platform == 'darwin' && mainWindow.setWindowButtonVisibility(true);
 
   // Open the DevTools.
-  mainWindow.webContents.openDevTools();
+  // mainWindow.webContents.openDevTools(); // Comentado para producción
 
   get_all_notes((data: INoteData) => {
     console.log("all notes", data);

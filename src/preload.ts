@@ -1,8 +1,8 @@
 // See the Electron documentation for details on how to use preload scripts:
 // https://www.electronjs.org/docs/latest/tutorial/process-model#preload-scripts
+import { broadcast_event } from '@/shared/events';
+import { INoteData } from "@/shared/types";
 import { contextBridge, ipcRenderer } from "electron";
-import { broadcast_event } from './shared/events';
-import { INoteData } from "./shared/types";
 
 ipcRenderer.on('onstart-notes-data', (ev, data) => {
     document.onreadystatechange = (ev) => {
